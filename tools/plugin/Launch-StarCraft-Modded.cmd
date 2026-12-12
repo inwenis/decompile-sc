@@ -55,9 +55,12 @@ set SCPLUGIN_UPGQ=1
 set SCPLUGIN_QUEUEIND=1
 set SCPLUGIN_WIDESCREEN=1
 set SCPLUGIN_WS_STAGE=3
-rem Geometry preset: 1280x880 (default), 1280x720 (16:9, 1.5x on a 1080p screen),
-rem 1536x864 (16:9, 1.25x on a 1080p screen, more map, smaller UI).
-set SCPLUGIN_WS_GEOMETRY=1280x880
+rem Geometry preset: the one that fits the primary screen's shape, 1536x864 on 16:9 or wider,
+rem 1280x880 on anything squarer. Set SCPLUGIN_WS_GEOMETRY before launching to choose:
+rem 1280x880, 1280x720 (16:9, bigger UI) or 1536x864 (16:9, more map).
+if not defined SCPLUGIN_WS_GEOMETRY for /f %%g in ('powershell -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms; $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; if ($b.Width * 9 -ge $b.Height * 16) { '1536x864' } else { '1280x880' }"') do set "SCPLUGIN_WS_GEOMETRY=%%g"
+if not defined SCPLUGIN_WS_GEOMETRY set "SCPLUGIN_WS_GEOMETRY=1280x880"
+echo Screen size preset: %SCPLUGIN_WS_GEOMETRY%
 set SCPLUGIN_MENU_CENTRE=1
 set SCPLUGIN_STORM_PRESENT=widen
 
